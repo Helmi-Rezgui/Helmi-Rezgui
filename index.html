@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helmi Rezgui — AI Engineer</title>
+  <meta name="description" content="Helmi Rezgui is an AI engineer in Tunis. He integrates language models into production APIs at Nexbuild.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;520;680&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #10110f;
+      --surface: #181a16;
+      --ink: #f3f1ea;
+      --muted: #a39e93;
+      --line: #2c2e28;
+      --accent: #ff5c33;
+      --accent-ink: #1a0c08;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+    .brand {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links a { text-decoration: none; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+
+    .hero { padding: 4.5rem 0 3rem; }
+    .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-size: clamp(3.4rem, 10vw, 7.2rem);
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      font-weight: 680;
+      margin: 0;
+    }
+    .lede {
+      max-width: 38rem;
+      margin: 1.6rem 0 0;
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 0.7rem 1rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn.solid { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn:hover { border-color: var(--ink); }
+    .btn.solid:hover { filter: brightness(1.05); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .metric { padding: 1.4rem 1.2rem 1.5rem 0; }
+    .metric + .metric { border-left: 1px solid var(--line); padding-left: 1.2rem; }
+    .metric b {
+      display: block;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      letter-spacing: -0.04em;
+      font-weight: 680;
+      line-height: 1;
+    }
+    .metric span {
+      display: block;
+      margin-top: 0.45rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    section { padding: 4.2rem 0; scroll-margin-top: 4.5rem; }
+    .section-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0 0 1rem;
+      font-weight: 680;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 1.6rem 1.5rem 1.4rem;
+    }
+    .feature p { color: var(--muted); max-width: 40rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.2rem; }
+    .pills span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.5rem;
+      color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+    }
+    .card {
+      border: 1px solid var(--line);
+      padding: 1.2rem 1.15rem 1.1rem;
+    }
+    .card h3, .feature h3 {
+      margin: 0.35rem 0 0.55rem;
+      font-size: 1.45rem;
+      letter-spacing: -0.03em;
+    }
+    .where {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-wrap: balance;
+    }
+    .card p { margin: 0; color: var(--muted); }
+
+    .roles { display: flex; flex-direction: column; }
+    .role {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      gap: 1.5rem;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .role:last-child { border-bottom: 1px solid var(--line); }
+    .when {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .role h3 { margin: 0; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .role p { margin: 0.25rem 0 0; color: var(--muted); }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem 2rem;
+    }
+    .skills h3 {
+      margin: 0 0 0.4rem;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .skills p { margin: 0; color: var(--muted); }
+
+    .contact-line {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      letter-spacing: -0.04em;
+      font-weight: 680;
+      text-decoration: none;
+      border-bottom: 2px solid var(--accent);
+    }
+    .contact-line:hover { color: var(--accent); }
+    .fine {
+      margin-top: 1rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+    }
+    .fine a { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.2rem 0 2rem;
+      color: var(--muted);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 760px) {
+      .nav-links { gap: 0.8rem; }
+      .metrics, .grid, .skills, .role { grid-template-columns: 1fr; }
+      .metric + .metric { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .hero { padding-top: 2.8rem; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top">Helmi Rezgui</a>
+    <nav class="nav-links" aria-label="Page">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <p class="kicker">AI Engineer · Tunis</p>
+      <h1>Helmi<br>Rezgui</h1>
+      <p class="lede">I integrate language models into production APIs. At Nexbuild I work on TravauxIA, which turns a tradesperson’s description of a job into a priced quote for French clients.</p>
+      <div class="actions">
+        <a class="btn solid" href="mailto:helmiielrezgui@gmail.com">Email</a>
+        <a class="btn" href="https://github.com/Helmi-Rezgui">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/helmi-rezgui">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="metrics" aria-label="Selected results">
+        <div class="metric">
+          <b>181 / 190</b>
+          <span>Real quotes generated</span>
+        </div>
+        <div class="metric">
+          <b>~20s</b>
+          <span>Simple repairs, end to end</span>
+        </div>
+        <div class="metric">
+          <b>8×</b>
+          <span>Lower cost per quote, $0.51 to $0.06</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="work">
+      <div class="wrap">
+        <p class="section-label">Selected work</p>
+        <article class="feature">
+          <p class="where">Nexbuild · Jul 2026 — Present · Lac 2, Tunis</p>
+          <h3>TravauxIA</h3>
+          <p>A four-role pipeline reads the request, picks the work items, measures them, and reviews the result. Quantities and prices are computed by the server. The model’s output is checked again before the tradesperson sees it. Uncovered work is marked to be priced instead of being invented.</p>
+          <div class="pills">
+            <span>Python</span><span>FastAPI</span><span>Pydantic</span><span>PostgreSQL</span><span>pgvector</span><span>Alembic</span>
+          </div>
+        </article>
+        <div class="grid">
+          <article class="card">
+            <p class="where">Sagemcom · 2025</p>
+            <h3>Production management</h3>
+            <p>Clean Architecture on .NET and Angular, role-based screens, and Power BI. Automating the order lifecycle cut management time by 35%.</p>
+          </article>
+          <article class="card">
+            <p class="where">FRTN Technologies · 2025–2026</p>
+            <h3>School platforms</h3>
+            <p>A CRM for attendance and grades, and a quiz platform for teachers. Angular and Spring Boot, shipped and maintained with the clients.</p>
+          </article>
+          <article class="card">
+            <p class="where">GoSwitchHome · 2024</p>
+            <h3>Home exchange</h3>
+            <p>Backend for listing a home, searching, and messaging. WebSocket replaced polling and cut message latency by about 45%.</p>
+          </article>
+          <article class="card">
+            <p class="where">Project</p>
+            <h3>Boat-engine faults</h3>
+            <p>Compared MLP, Random Forest, Extra Trees, and AdaBoost. Best model: F1 about 0.83, AUC about 0.90, with a Flask dashboard for live alerts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <p class="section-label">Experience</p>
+        <div class="roles">
+          <article class="role">
+            <p class="when">Jul 2026 — Present</p>
+            <div>
+              <h3>AI Developer · Nexbuild</h3>
+              <p>Language models in a production quote API. FastAPI, PostgreSQL, structured model output, and evaluation on real artisan requests.</p>
+            </div>
+          </article>
+          <article class="role">
+            <p class="when">Dec 2025 — May 2026</p>
+            <div>
+              <h3>Full-Stack Developer · FRTN Technologies</h3>
+              <p>School CRM and online quizzes. Angular, TypeScript, Java, Spring Boot.</p>
+            </div>
+          </article>
+          <article class="role">
+            <p class="when">Feb 2025 — Aug 2025</p>
+            <div>
+              <h3>Full-Stack Developer · Sagemcom</h3>
+              <p>Final-year internship. Production software, RBAC, Power BI, SonarQube. .NET and Angular.</p>
+            </div>
+          </article>
+          <article class="role">
+            <p class="when">Jun 2024 — Sep 2024</p>
+            <div>
+              <h3>Backend Developer · GoSwitchHome</h3>
+              <p>Remote summer internship. Node.js, MongoDB, WebSocket, Jest.</p>
+            </div>
+          </article>
+          <article class="role">
+            <p class="when">2020 — 2025</p>
+            <div>
+              <h3>Software engineering degree · TEK-UP University</h3>
+              <p>Web, mobile, and multimedia. Tunis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="wrap">
+        <p class="section-label">Stack</p>
+        <div class="skills">
+          <div>
+            <h3>AI</h3>
+            <p>Language models on OpenAI-compatible APIs, structured outputs, pgvector, output checks, quote evaluation.</p>
+          </div>
+          <div>
+            <h3>Backend</h3>
+            <p>Python, FastAPI, Spring Boot, .NET, Node.js. PostgreSQL, SQL Server, MongoDB.</p>
+          </div>
+          <div>
+            <h3>Interface</h3>
+            <p>Angular, TypeScript, React. Power BI for the numbers people actually use.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <p class="section-label">Contact</p>
+        <a class="contact-line" href="mailto:helmiielrezgui@gmail.com">helmiielrezgui@gmail.com</a>
+        <p class="fine">Ben Arous, Tunisia · Arabic native · English advanced · French intermediate<br>
+          <a href="https://github.com/Helmi-Rezgui">github.com/Helmi-Rezgui</a> ·
+          <a href="https://www.linkedin.com/in/helmi-rezgui">linkedin.com/in/helmi-rezgui</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Helmi Rezgui</span>
+    <span>AI engineer</span>
+  </footer>
+</body>
+</html>
